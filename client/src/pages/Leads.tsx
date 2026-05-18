@@ -95,7 +95,7 @@ export default function Leads() {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-slate-500 truncate">Total Leads</dt>
-                  <dd className="text-2xl font-bold text-slate-900">{pagination.total || 0}</dd>
+                  <dd className="text-2xl font-bold text-slate-900">{pagination?.total || 0}</dd>
                 </dl>
               </div>
             </div>

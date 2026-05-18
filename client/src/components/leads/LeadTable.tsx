@@ -10,6 +10,8 @@ interface Props {
 export default function LeadTable({ onEdit }: Props) {
   const { leads, pagination, isLoading, deleteLead, setFilters } = useLeadStore();
   const { user } = useAuthStore();
+  
+  const safePagination = pagination || { page: 1, limit: 10, total: 0, pages: 1 };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -207,15 +209,15 @@ export default function LeadTable({ onEdit }: Props) {
       <div className="bg-white px-6 py-4 pb-6 flex items-center justify-between border-t border-slate-200">
         <div className="flex-1 flex justify-between sm:hidden">
           <button
-            onClick={() => setFilters({ page: pagination.page - 1 })}
-            disabled={pagination.page <= 1}
+            onClick={() => setFilters({ page: safePagination.page - 1 })}
+            disabled={safePagination.page <= 1}
             className="relative inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 disabled:opacity-50"
           >
             Previous
           </button>
           <button
-            onClick={() => setFilters({ page: pagination.page + 1 })}
-            disabled={pagination.page >= (pagination.pages || 1)}
+            onClick={() => setFilters({ page: safePagination.page + 1 })}
+            disabled={safePagination.page >= (safePagination.pages || 1)}
             className="ml-3 relative inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 disabled:opacity-50"
           >
             Next
@@ -224,16 +226,16 @@ export default function LeadTable({ onEdit }: Props) {
         <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-slate-500">
-              Showing <span className="font-semibold text-slate-900">{pagination.total > 0 ? ((pagination.page - 1) * pagination.limit) + 1 : 0}</span> to{' '}
-              <span className="font-semibold text-slate-900">{Math.min(pagination.page * pagination.limit, pagination.total)}</span> of{' '}
-              <span className="font-semibold text-slate-900">{pagination.total}</span> leads
+              Showing <span className="font-semibold text-slate-900">{safePagination.total > 0 ? ((safePagination.page - 1) * safePagination.limit) + 1 : 0}</span> to{' '}
+              <span className="font-semibold text-slate-900">{Math.min(safePagination.page * safePagination.limit, safePagination.total)}</span> of{' '}
+              <span className="font-semibold text-slate-900">{safePagination.total}</span> leads
             </p>
           </div>
           <div>
             <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
               <button
-                onClick={() => setFilters({ page: pagination.page - 1 })}
-                disabled={pagination.page <= 1}
+                onClick={() => setFilters({ page: safePagination.page - 1 })}
+                disabled={safePagination.page <= 1}
                 className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-slate-300 bg-white text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-50 transition-colors"
               >
                 <span className="sr-only">Previous</span>
@@ -241,12 +243,12 @@ export default function LeadTable({ onEdit }: Props) {
               </button>
               
               {/* Simple page numbers */}
-              {[...Array(Math.max(pagination.pages, 1))].map((_, i) => (
+              {[...Array(Math.max(safePagination.pages, 1))].map((_, i) => (
                 <button
                   key={i + 1}
                   onClick={() => setFilters({ page: i + 1 })}
                   className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium transition-colors ${
-                    pagination.page === i + 1
+                    safePagination.page === i + 1
                       ? 'z-10 bg-primary-50 border-primary-500 text-primary-600'
                       : 'bg-white border-slate-300 text-slate-500 hover:bg-slate-50'
                   }`}
@@ -256,8 +258,8 @@ export default function LeadTable({ onEdit }: Props) {
               ))}
 
               <button
-                onClick={() => setFilters({ page: pagination.page + 1 })}
-                disabled={pagination.page >= (pagination.pages || 1)}
+                onClick={() => setFilters({ page: safePagination.page + 1 })}
+                disabled={safePagination.page >= (safePagination.pages || 1)}
                 className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-slate-300 bg-white text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-50 transition-colors"
               >
                 <span className="sr-only">Next</span>
